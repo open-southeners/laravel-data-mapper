@@ -5,6 +5,9 @@ namespace OpenSoutheners\LaravelDataMapper\Tests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use OpenSoutheners\LaravelDataMapper\Concerns\SerializesMapping;
+use OpenSoutheners\LaravelDataMapper\Contracts\MappableObject;
+use OpenSoutheners\LaravelDataMapper\MappingValue;
 use Workbench\App\DataTransferObjects\PostSummaryData;
 use Workbench\App\DataTransferObjects\SerializablePostData;
 use Workbench\App\DataTransferObjects\SerializablePostWrapperData;
@@ -149,6 +152,18 @@ class SerializesMappingTest extends TestCase
         $this->assertSame($summary->status, $restored->summary->status);
     }
 
+    public function test_plain_mappable_property_round_trips_and_uninitialized_properties_are_skipped(): void
+    {
+        $data = new SerializableValueData(new SerializableMappableValue('example'));
+
+        $this->assertSame(['value' => ['name' => 'example']], $data->__serialize());
+
+        $restored = unserialize(serialize($data));
+
+        $this->assertEquals($data->value, $restored->value);
+        $this->assertFalse(isset($restored->unused));
+    }
+
     public function test_queued_job_payload_round_trips_without_leaking_model_attributes()
     {
         $post = PostFactory::new()->create();
@@ -176,5 +191,24 @@ class SerializesMappingTest extends TestCase
         $this->assertNotNull(SummarisePostJob::$handled);
         $this->assertTrue(SummarisePostJob::$handled->post->is($post));
         $this->assertSame($reviewer->id, SummarisePostJob::$handled->reviewers->first()->id);
+    }
+}
+
+final class SerializableValueData
+{
+    use SerializesMapping;
+
+    public readonly string $unused;
+
+    public function __construct(public SerializableMappableValue $value) {}
+}
+
+final class SerializableMappableValue implements MappableObject
+{
+    public function __construct(public string $name = '') {}
+
+    public function mappingFrom(MappingValue $mappingValue): self
+    {
+        return new self($mappingValue->data['name']);
     }
 }

@@ -1,5 +1,6 @@
 includes:
     - ./vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
 
 parameters:
 
@@ -10,13 +11,10 @@ parameters:
 
     ignoreErrors:
         -
-            # The Laravel 11/12 branch of the version-bridge in
-            # ObjectDataMapper::resolveContainerAttribute() calls
-            # resolveFromAttribute() with a single argument on purpose - PHPStan
-            # analyses against the installed framework version (13+, which
-            # requires the second ReflectionParameter argument), so it always
-            # flags this call regardless of which Laravel major is installed.
+            # The argument count is selected at runtime from the Laravel container signature.
             identifier: arguments.count
+            message: '#^Method Illuminate\\Container\\Container::resolveFromAttribute\(\) invoked with (1 parameter, 2 required|2 parameters, 1 required)\.$#'
             path: src/Mappers/ObjectDataMapper.php
             count: 1
+            reportUnmatched: false
 

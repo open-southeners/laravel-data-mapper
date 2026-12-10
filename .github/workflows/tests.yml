@@ -7,19 +7,16 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         os: [ubuntu-latest]
         php: [8.2, 8.3, 8.4, 8.5]
         stability: [prefer-stable]
-        laravel: [11.*, 12.*, 13.*]
+        laravel: [12.*, 13.*]
         exclude:
           - laravel: 13.*
             php: 8.2
         include:
-          - laravel: 11.*
-            testbench: 9.*
-
           - laravel: 12.*
             testbench: 10.*
 
@@ -40,19 +37,21 @@ jobs:
 
       - name: 🏗 Get composer cache directory
         id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: 🏗 Cache dependencies
         uses: actions/cache@v5
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: dependencies-composer-laravel-${{ matrix.laravel }}-${{ hashFiles('**/composer.lock') }}
+          key: dependencies-composer-laravel-${{ matrix.laravel }}-${{ matrix.php }}-${{ hashFiles('composer.json') }}
           restore-keys: dependencies-composer-laravel-${{ matrix.laravel }}-
 
       - name: 📦 Install dependencies
-        run: |
-          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
-          composer update --prefer-dist --no-interaction --no-progress --${{ matrix.stability }}
+        run: >
+          composer update
+          --with "laravel/framework:${{ matrix.laravel }}"
+          --with "orchestra/testbench:${{ matrix.testbench }}"
+          --prefer-dist --no-interaction --no-progress --${{ matrix.stability }}
 
       - name: 🧪 Execute tests
         run: vendor/bin/phpunit -c phpunit.coverage.dist.xml

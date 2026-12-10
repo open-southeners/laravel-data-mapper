@@ -5,6 +5,8 @@ Extensible data mapper to objects, DTOs, enums, collections, Eloquent models, et
 
 ## Getting started
 
+Version 4 supports Laravel 12 on PHP 8.2+ and Laravel 13 on PHP 8.3+.
+
 ```
 composer require open-southeners/laravel-data-mapper
 ```

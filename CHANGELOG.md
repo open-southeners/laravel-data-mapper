@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **Breaking:** Laravel 11 support. Version 4 requires Laravel 12 or 13.
 - **Breaking:** dead `types_generation.*` config keys removed — the `dto:typescript`/type-generation commands they configured were already removed in 4.0.0
 
 

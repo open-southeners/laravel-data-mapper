@@ -93,8 +93,6 @@ final class ResolveModel
                 $propertyTypeClasses,
                 fn (string $class) => in_array((new $class)->getMorphClass(), $types)
             );
-
-            $modelModelClass = reset($modelModelClass);
         }
 
         if (! $modelModelClass || count($modelModelClass) === 0) {

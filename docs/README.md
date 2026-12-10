@@ -8,6 +8,8 @@ description: Installing Laravel Data Mapper in your application.
 This package was renamed from `laravel-dto` to `laravel-data-mapper` and rewritten in v4: there's no more base `DataTransferObject` class to extend, no `make:dto` command, and the namespace changed to `OpenSoutheners\LaravelDataMapper`. If you're coming from v3, read this page and [Creating DTOs](creating-dtos.md) before touching your existing DTOs.
 {% endhint %}
 
+Version 4 supports Laravel 12 on PHP 8.2+ and Laravel 13 on PHP 8.3+.
+
 Grab the dependency with Composer
 
 ```bash

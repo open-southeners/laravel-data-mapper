@@ -6,6 +6,9 @@ use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 use OpenSoutheners\LaravelDataMapper\MapperRegistry;
 use OpenSoutheners\LaravelDataMapper\Mappers\DataMapper;
@@ -129,6 +132,36 @@ class MappingEdgeCasesTest extends TestCase
         $this->assertSame('2024-01-04', $result->any->format('Y-m-d'));
     }
 
+    public function test_model_collections_are_resolved_by_key_and_relations_are_set(): void
+    {
+        $user = UserFactory::new()->create();
+
+        $result = map(['owner' => $user, 'members' => collect([$user->id])])->to(EdgeCaseTeam::class);
+
+        $this->assertSame($user->id, $result->owner_id);
+        $this->assertSame($user, $result->owner);
+        $this->assertTrue($result->relationLoaded('members'));
+        $this->assertTrue($result->members->sole()->is($user));
+    }
+
+    public function test_a_registered_relation_resolver_can_associate_a_model(): void
+    {
+        $user = UserFactory::new()->create();
+        EdgeCaseTeam::resolveRelationUsing('captain', fn (EdgeCaseTeam $team) => $team->belongsTo(User::class, 'captain_id', relation: 'captain'));
+
+        $result = map(['captain' => $user])->to(EdgeCaseTeam::class);
+
+        $this->assertSame($user->id, $result->captain_id);
+        $this->assertSame($user, $result->captain);
+    }
+
+    public function test_collections_of_values_can_map_to_enums_dates_and_generic_objects(): void
+    {
+        $this->assertSame([PostStatus::Published], map(collect(['published']))->to(PostStatus::class)->all());
+        $this->assertSame('2024-01-02', map(collect(['2024-01-02']))->to(DateTimeImmutable::class)->sole()->format('Y-m-d'));
+        $this->assertSame('example', map(collect([['name' => 'example']]))->to(\stdClass::class)->sole()->name);
+    }
+
     public function test_mapper_registered_after_a_lookup_is_still_considered()
     {
         map('published')->to(PostStatus::class);
@@ -199,6 +232,19 @@ class EdgeCaseDateDto
         public DateTimeInterface $any,
     ) {
         //
+    }
+}
+
+final class EdgeCaseTeam extends Model
+{
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function members(): HasMany
+    {
+        return $this->hasMany(User::class);
     }
 }
 

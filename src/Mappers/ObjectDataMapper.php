@@ -145,27 +145,28 @@ class ObjectDataMapper extends DataMapper
 
     /**
      * Cache of whether the installed container's `resolveFromAttribute()` needs
-     * a second `ReflectionParameter` argument (Laravel 13+) or not (11/12).
+     * a second `ReflectionParameter` argument (Laravel 13).
      */
     protected static ?bool $resolveFromAttributeNeedsParameter = null;
 
     /**
      * Resolve a container contextual attribute (e.g. `#[Authenticated]`, `#[Inject]`)
      * into its value, bridging the signature change of
-     * `Container::resolveFromAttribute()` across Laravel versions: 11/12 accept a
-     * single `ReflectionAttribute` argument, 13+ additionally require the
-     * `ReflectionParameter` being resolved.
+     * `Container::resolveFromAttribute()`: Laravel 12 takes the attribute
+     * alone and Laravel 13 also requires its constructor parameter.
      *
      * @param  ReflectionAttribute<ContextualAttribute>  $containerAttribute
      * @param  ReflectionClass<object>  $class
      */
     protected function resolveContainerAttribute(ReflectionAttribute $containerAttribute, ReflectionClass $class, ReflectionProperty $property): mixed
     {
+        $parameter = $this->constructorParameterFor($class, $property);
+
         if (! static::containerResolveFromAttributeNeedsParameter()) {
             return app()->resolveFromAttribute($containerAttribute);
         }
 
-        return app()->resolveFromAttribute($containerAttribute, $this->constructorParameterFor($class, $property));
+        return app()->resolveFromAttribute($containerAttribute, $parameter);
     }
 
     /**
