@@ -3,8 +3,10 @@
 namespace OpenSoutheners\LaravelDataMapper\Support;
 
 use ArrayAccess;
+use Closure;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use OpenSoutheners\LaravelDataMapper\Attributes\Authenticated;
 use OpenSoutheners\LaravelDataMapper\Attributes\Inject;
@@ -29,7 +31,7 @@ class ValidationRules implements Arrayable, ArrayAccess, MappableObject
         $properties = app(PropertyInfoExtractor::class)->typeInfoFromClass($class);
 
         foreach ($properties as $name => $type) {
-            $this->rules[$name] = $this->getRulesForProperty($name, $type);
+            $this->rules[$name] = $type === null ? [] : $this->getRulesForProperty($name, $type);
         }
 
         return $this;
@@ -49,6 +51,10 @@ class ValidationRules implements Arrayable, ArrayAccess, MappableObject
     {
         $rules = $this->fromType($type);
 
+        if ($type instanceof Type\UnionType) {
+            return $rules;
+        }
+
         $reflectionProperty = $this->class->getProperty($name);
 
         $attributes = $reflectionProperty->getAttributes();
@@ -59,13 +65,14 @@ class ValidationRules implements Arrayable, ArrayAccess, MappableObject
             $rules[] = 'nullable';
         }
 
-        return array_unique($rules);
+        return $rules;
     }
 
     private function fromType(Type $type): array
     {
         return match (true) {
             $type instanceof Type\BuiltinType => $this->fromBuiltinType($type),
+            $type instanceof Type\NullableType => ['nullable', ...$this->fromType($type->getWrappedType())],
             $type instanceof Type\UnionType => $this->fromUnionType($type),
             $type instanceof Type\CollectionType => $this->fromCollectionType($type),
             $type instanceof Type\EnumType => $this->fromEnumType($type),
@@ -100,11 +107,26 @@ class ValidationRules implements Arrayable, ArrayAccess, MappableObject
         return [];
     }
 
+    /** @return list<Closure(string, mixed, Closure): void> */
     private function fromUnionType(Type\UnionType $type): array
     {
-        $rules = ['nullable'];
+        $members = $type->getTypes();
+        $ruleSets = array_map(fn (Type $member) => $this->fromType($member), $members);
 
-        return array_merge($rules, $this->fromType($type->getTypes()[0]));
+        return [static function (string $attribute, mixed $value, Closure $fail) use ($members, $ruleSets): void {
+            foreach ($members as $index => $member) {
+                $rules = $ruleSets[$index];
+                $matches = $rules === []
+                    ? $member->accepts($value)
+                    : Validator::make(['value' => $value], ['value' => $rules])->passes();
+
+                if ($matches) {
+                    return;
+                }
+            }
+
+            $fail('The :attribute field does not match any of its allowed types.');
+        }];
     }
 
     private function fromBuiltinType(Type\BuiltinType $type): array

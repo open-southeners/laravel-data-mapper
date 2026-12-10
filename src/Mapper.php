@@ -33,6 +33,8 @@ final class Mapper
 
     protected array $providedKeys = [];
 
+    private bool $resolveContextualAttributes = true;
+
     public function __construct(mixed $input)
     {
         $this->originalData = $input;
@@ -40,8 +42,6 @@ final class Mapper
         if (is_object($input)) {
             $this->dataClass = get_class($input);
         }
-
-        $this->data = $this->takeDataFrom($input);
     }
 
     protected function extractProperties(object $input): array
@@ -50,7 +50,9 @@ final class Mapper
         $extraction = [];
 
         foreach ($reflector->getProperties(ReflectionProperty::IS_PUBLIC) as $property) {
-            $extraction[$property->getName()] = $property->getValue($input);
+            if ($property->isInitialized($input)) {
+                $extraction[$property->getName()] = $property->getValue($input);
+            }
         }
 
         return $extraction;
@@ -102,6 +104,16 @@ final class Mapper
     }
 
     /**
+     * Use false when restoring trusted serialized data that already contains resolved values.
+     */
+    public function resolveContextualAttributes(bool $resolve): static
+    {
+        $this->resolveContextualAttributes = $resolve;
+
+        return $this;
+    }
+
+    /**
      * @template T of object
      *
      * @param  class-string<T>  $output
@@ -129,35 +141,41 @@ final class Mapper
             && $this->originalData instanceof $output
             && ! is_a($output, Collection::class, true);
 
-        if (! $isPassthrough) {
-            // Through-class inference is a default for bare array/Collection input;
-            // it must never contradict an explicitly Collection-typed target.
-            if (
-                ! $this->throughClass
-                && (is_array($this->data) || $this->data instanceof Collection)
-                && ($output === null || ! is_a($output, Collection::class, true))
-            ) {
-                $this->throughClass = is_array($this->data)
-                    ? (app('config')->get('data-mapper.map_arrays_through') ?? 'array')
-                    : Collection::class;
-            }
+        return $isPassthrough ? $this->originalData : $this->resolve($output);
+    }
 
-            $mappingValue = new MappingValue(
-                data: $this->data,
-                objectClass: $output,
-                collectClass: $this->throughClass,
-                property: $this->property,
-                path: $this->path,
-                providedKeys: $this->providedKeys,
-            );
+    private function resolve(?string $output): mixed
+    {
+        $this->data ??= $this->takeDataFrom($this->originalData);
+        $collectClass = $this->throughClass;
 
-            $mapper = app(MapperRegistry::class)->resolveFor($mappingValue);
-
-            if (! $mapper) {
-                throw NoMapperFoundException::forValue($mappingValue);
-            }
+        // An explicitly Collection-typed target takes precedence over inference.
+        if (
+            $collectClass === null
+            && (is_array($this->data) || $this->data instanceof Collection)
+            && ($output === null || ! is_a($output, Collection::class, true))
+        ) {
+            $default = app('config')->get('data-mapper.map_arrays_through');
+            $collectClass = $this->data instanceof Collection ? Collection::class : (is_string($default) ? $default : 'array');
         }
 
-        return $isPassthrough ? $this->originalData : $mapper($mappingValue);
+        $mappingValue = new MappingValue(
+            data: $this->data,
+            objectClass: $output,
+            collectClass: $collectClass,
+            property: $this->property,
+            path: $this->path,
+            providedKeys: $this->providedKeys,
+            explicitThrough: $this->throughClass !== null,
+            resolveContextualAttributes: $this->resolveContextualAttributes,
+        );
+
+        $mapper = app(MapperRegistry::class)->resolveFor($mappingValue);
+
+        if (! $mapper) {
+            throw NoMapperFoundException::forValue($mappingValue);
+        }
+
+        return $mapper($mappingValue);
     }
 }

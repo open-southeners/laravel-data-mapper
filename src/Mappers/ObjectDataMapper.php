@@ -39,7 +39,7 @@ class ObjectDataMapper extends DataMapper
             return false;
         }
 
-        return (is_array($mappingValue->data) && Arr::isAssoc($mappingValue->data))
+        return (is_array($mappingValue->data) && ($mappingValue->data === [] || Arr::isAssoc($mappingValue->data)))
             || (is_string($mappingValue->data) && is_json_structure($mappingValue->data));
     }
 
@@ -58,16 +58,9 @@ class ObjectDataMapper extends DataMapper
 
         foreach ($class->getProperties(ReflectionProperty::IS_PUBLIC) as $property) {
             $key = $property->getName();
-            $value = $propertiesData[$key] ?? null;
-
-            $type = app(PropertyInfoExtractor::class)->typeInfo($class->getName(), $key);
-
-            /** @var Collection<ReflectionAttribute> $propertyAttributes */
-            $propertyAttributes = Collection::make($property->getAttributes());
-
-            $containerAttribute = $propertyAttributes->filter(
-                fn (ReflectionAttribute $attribute) => is_subclass_of($attribute->getName(), ContextualAttribute::class)
-            )->first();
+            $containerAttribute = $mappingValue->resolveContextualAttributes
+                ? ($property->getAttributes(ContextualAttribute::class, ReflectionAttribute::IS_INSTANCEOF)[0] ?? null)
+                : null;
 
             if ($containerAttribute) {
                 $data[$key] = $this->resolveContainerAttribute($containerAttribute, $class, $property);
@@ -75,11 +68,18 @@ class ObjectDataMapper extends DataMapper
                 continue;
             }
 
-            if (is_null($value)) {
+            if (! array_key_exists($key, $propertiesData)) {
                 continue;
             }
 
-            $unwrappedType = app(PropertyInfoExtractor::class)->unwrapType($type);
+            $value = $propertiesData[$key];
+            $type = app(PropertyInfoExtractor::class)->typeInfo($class->getName(), $key);
+
+            if ($value === null || $type === null) {
+                $data[$key] = $value;
+
+                continue;
+            }
 
             if ($type instanceof Type\NullableType) {
                 $type = $type->getWrappedType();
@@ -88,6 +88,7 @@ class ObjectDataMapper extends DataMapper
             $path = ($mappingValue->path ? $mappingValue->path.'.' : '').$property->getName();
 
             if ($type instanceof Type\CollectionType) {
+                $unwrappedType = app(PropertyInfoExtractor::class)->unwrapType($type);
                 $collectionValueType = $type->getCollectionValueType();
 
                 // A plain `array`/`?array` (or `Collection`) property with no
@@ -106,6 +107,7 @@ class ObjectDataMapper extends DataMapper
 
                 $data[$key] = map($value)
                     ->withContext($property, $path)
+                    ->resolveContextualAttributes($mappingValue->resolveContextualAttributes)
                     ->through((string) $unwrappedType)
                     ->to((string) $collectionValueType);
 
@@ -115,6 +117,7 @@ class ObjectDataMapper extends DataMapper
             $data[$key] = match (true) {
                 $type instanceof Type\ObjectType => map($value)
                     ->withContext($property, $path)
+                    ->resolveContextualAttributes($mappingValue->resolveContextualAttributes)
                     ->when(
                         is_array($value) && Arr::isAssoc($value),
                         fn ($mapper) => $mapper->withProvidedKeys(array_keys($value))

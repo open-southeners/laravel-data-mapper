@@ -30,7 +30,7 @@ final class PropertyInfoExtractor
     }
 
     /**
-     * @return array<string, Type>
+     * @return array<string, Type|null>
      */
     public function typeInfoFromClass(string $class, array $context = []): array
     {

@@ -66,7 +66,7 @@ trait SerializesMapping
      */
     public function __unserialize(array $data): void
     {
-        $rebuilt = map($data)->to(static::class);
+        $rebuilt = map($data)->resolveContextualAttributes(false)->to(static::class);
 
         $reflection = new ReflectionClass($rebuilt);
 

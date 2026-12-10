@@ -2,10 +2,13 @@
 
 namespace OpenSoutheners\LaravelDataMapper\Mappers;
 
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use OpenSoutheners\LaravelDataMapper\MappingValue;
+use ReflectionClass;
+use stdClass;
 
 use function OpenSoutheners\ExtendedPhp\Strings\is_json_structure;
 use function OpenSoutheners\LaravelDataMapper\map;
@@ -32,6 +35,17 @@ class CollectionDataMapper extends DataMapper
         // Data already wrapped into a collection has nothing left for this
         // mapper to do; deciding otherwise would recurse into itself forever.
         if ($mappingValue->data instanceof Collection) {
+            return false;
+        }
+
+        // An empty array addressed to a DTO is an empty property map. An
+        // explicit through() still describes a collection of zero DTOs.
+        if ($mappingValue->data === [] && ! $mappingValue->explicitThrough
+            && $mappingValue->objectClass !== null && $mappingValue->objectClass !== stdClass::class
+            && ! is_a($mappingValue->objectClass, DateTimeInterface::class, true)
+            && class_exists($mappingValue->objectClass)
+            && (new ReflectionClass($mappingValue->objectClass))->isInstantiable()
+        ) {
             return false;
         }
 
@@ -77,6 +91,7 @@ class CollectionDataMapper extends DataMapper
             $collection = $collection->map(
                 fn ($item, $key) => map($item)
                     ->withContext($mappingValue->property, $mappingValue->path !== null ? $mappingValue->path.'.'.$key : null)
+                    ->resolveContextualAttributes($mappingValue->resolveContextualAttributes)
                     ->to($mappingValue->objectClass)
             );
         }

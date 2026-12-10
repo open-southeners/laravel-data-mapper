@@ -20,6 +20,9 @@ use function OpenSoutheners\ExtendedPhp\Enums\is_enum;
 
 final class TypeScript implements MappableObject, Stringable
 {
+    /** @var array<string, true> */
+    private array $generating = [];
+
     public function __construct(
         private array $script = [],
         private array $exportTypes = []
@@ -66,13 +69,21 @@ final class TypeScript implements MappableObject, Stringable
             return $this;
         }
 
-        $properties = app(PropertyInfoExtractor::class)->typeInfoFromClass($class);
+        if (isset($this->generating[$class])) {
+            return $this;
+        }
 
-        $typeName = $this->typeName($class);
-        $this->script[$typeName] = [];
+        $this->generating[$class] = true;
 
-        foreach ($properties as $propertyName => $type) {
-            $this->script[$typeName][] = "{$propertyName}: {$this->fromType($type)}";
+        try {
+            $typeName = $this->typeName($class);
+            $this->script[$typeName] = [];
+
+            foreach (app(PropertyInfoExtractor::class)->typeInfoFromClass($class) as $propertyName => $type) {
+                $this->script[$typeName][] = "{$propertyName}: {$this->fromType($type)}";
+            }
+        } finally {
+            unset($this->generating[$class]);
         }
 
         return $this;
@@ -142,14 +153,13 @@ final class TypeScript implements MappableObject, Stringable
         }
     }
 
-    private function fromType(Type $type): string
+    private function fromType(?Type $type): string
     {
         return match (true) {
             $type instanceof Type\UnionType => $this->fromUnionType($type),
             $type instanceof Type\CollectionType => $this->fromCollectionType($type),
             $type instanceof Type\ObjectType => $this->fromObjectType($type),
             $type instanceof Type\BuiltinType => $this->fromBuiltinType($type),
-            $type instanceof Type\EnumType => $this->fromClass($type->getClassName()),
             default => 'any',
         };
     }
@@ -189,7 +199,8 @@ final class TypeScript implements MappableObject, Stringable
         $this->exportTypes[$typeName] = 'enum';
 
         foreach ($class::cases() as $case) {
-            $this->script[$typeName][] = "{$case->name} = {$case->value}";
+            $value = is_string($case->value) ? json_encode($case->value, JSON_THROW_ON_ERROR) : $case->value;
+            $this->script[$typeName][] = "{$case->name} = {$value}";
         }
     }
 

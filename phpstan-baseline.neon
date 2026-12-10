@@ -145,12 +145,6 @@ parameters:
 			path: src/Mapper.php
 
 		-
-			message: '#^Property OpenSoutheners\\LaravelDataMapper\\Mapper\:\:\$throughClass \(string\|null\) does not accept mixed\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/Mapper.php
-
-		-
 			message: '#^Method OpenSoutheners\\LaravelDataMapper\\MapperRegistry\:\:resolveInstance\(\) should return OpenSoutheners\\LaravelDataMapper\\Mappers\\DataMapper but returns mixed\.$#'
 			identifier: return.type
 			count: 1
@@ -373,18 +367,6 @@ parameters:
 			path: src/Mappers/ObjectDataMapper.php
 
 		-
-			message: '#^PHPDoc tag @var for variable \$propertyAttributes contains generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Mappers/ObjectDataMapper.php
-
-		-
-			message: '#^PHPDoc tag @var for variable \$propertyAttributes contains generic class ReflectionAttribute but does not specify its types\: T$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/Mappers/ObjectDataMapper.php
-
-		-
 			message: '#^Parameter \#1 \$array of function array_keys expects array, mixed given\.$#'
 			identifier: argument.type
 			count: 2
@@ -392,18 +374,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$array of function array_values expects array\<mixed\>, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Mappers/ObjectDataMapper.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:filter\(\) expects \(callable\(mixed, int\|string\)\: bool\)\|null, Closure\(ReflectionAttribute\)\: bool given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Mappers/ObjectDataMapper.php
-
-		-
-			message: '#^Parameter \#1 \$containerAttribute of method OpenSoutheners\\LaravelDataMapper\\Mappers\\ObjectDataMapper\:\:resolveContainerAttribute\(\) expects ReflectionAttribute\<Illuminate\\Contracts\\Container\\ContextualAttribute\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Mappers/ObjectDataMapper.php
@@ -424,12 +394,6 @@ parameters:
 			message: '#^Parameter \#1 \$output of method OpenSoutheners\\LaravelDataMapper\\Mapper\:\:to\(\) expects class\-string\<object\>\|null, string given\.$#'
 			identifier: argument.type
 			count: 2
-			path: src/Mappers/ObjectDataMapper.php
-
-		-
-			message: '#^Parameter \#1 \$type of method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:unwrapType\(\) expects Symfony\\Component\\TypeInfo\\Type, Symfony\\Component\\TypeInfo\\Type\|null given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Mappers/ObjectDataMapper.php
 
 		-
@@ -471,12 +435,6 @@ parameters:
 		-
 			message: '#^Method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:typeInfoFromClass\(\) return type with generic class Symfony\\Component\\TypeInfo\\Type does not specify its types\: T$#'
 			identifier: missingType.generics
-			count: 1
-			path: src/PropertyInfoExtractor.php
-
-		-
-			message: '#^Method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:typeInfoFromClass\(\) should return array\<string, Symfony\\Component\\TypeInfo\\Type\> but returns array\<string, Symfony\\Component\\TypeInfo\\Type\|null\>\.$#'
-			identifier: return.type
 			count: 1
 			path: src/PropertyInfoExtractor.php
 
@@ -549,12 +507,6 @@ parameters:
 		-
 			message: '#^Call to an undefined method object\:\:getTable\(\)\.$#'
 			identifier: method.notFound
-			count: 1
-			path: src/Support/TypeScript.php
-
-		-
-			message: '#^Instanceof between Symfony\\Component\\TypeInfo\\Type and Symfony\\Component\\TypeInfo\\Type\\EnumType will always evaluate to false\.$#'
-			identifier: instanceof.alwaysFalse
 			count: 1
 			path: src/Support/TypeScript.php
 
@@ -733,12 +685,6 @@ parameters:
 			path: src/Support/ValidationRules.php
 
 		-
-			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromUnionType\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Support/ValidationRules.php
-
-		-
 			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:getRulesForProperty\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type but does not specify its types\: T$#'
 			identifier: missingType.generics
 			count: 1
@@ -747,12 +693,6 @@ parameters:
 		-
 			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:getRulesForProperty\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/Support/ValidationRules.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_unique expects an array of values castable to string, array given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/Support/ValidationRules.php
 

@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-10
+
 ### Added
 
+- `#[Inject]` and `#[Authenticated]` resolve DTO properties from Laravel's container and the current authenticated user.
+- `#[Validate]` and the `RouteTransferableObject` contract map validated requests into controller DTOs.
 - **Mapper registry**: custom mappers are now registered on the `MapperRegistry` container singleton with an explicit priority (`register(MyMapper::class, priority: 100)`), and higher-priority mappers win over built-ins for the same input
 - `MappingResolved` event dispatched on every mapping resolution, carrying the winning mapper class and the mapping context — replaces the previous debug logging
 - Mapping context now carries the target property, a dot-notation `path` (e.g. `tags.2`) for nested mappings, and the set of provided input keys
@@ -21,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The package is now `open-southeners/laravel-data-mapper` and uses the `OpenSoutheners\LaravelDataMapper` namespace. Publish the new config with `php artisan vendor:publish --tag="laravel-data-mapper"`.
+- DTOs are plain PHP classes. Replace `::fromArray()` and `::fromRequest()` with `map($input)->to(YourDto::class)`.
+- Eloquent mapping looks up primary keys. Migration of v3 custom lookup keys, eager loading, and morph binding is deferred.
 - Mapper selection is now deterministic: the first registered mapper (by descending priority) whose `supports()` check passes handles the value — replacing the previous assertion-scoring system, so the same input and target class always resolve to the same mapper
 - `map()` now takes a single argument; pass multiple values as an array (`map([1, 2])` instead of `map(1, 2)`), and single-element arrays are no longer unwrapped implicitly
 - `mappingFrom()` on mappable objects now returns the mapping result instead of mutating the mapping value
@@ -43,6 +50,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A single id mapped to a list-of-models property (`array<User>`, `Collection<int, User>`) resolves to a one-item list, instead of loading every row of the table or returning the model's attributes
 - Mapping to a `Collection` subclass, including Eloquent's `Collection`, returns an instance of that class instead of crashing
 - Public DTO properties that aren't constructor parameters are set after construction instead of failing with `Unknown named parameter`
+- DTO mapping preserves explicit nulls, uses defaults for omitted fields, and accepts untyped public properties. Empty input builds the named DTO unless a collection is explicitly requested.
+- Queued DTOs restore contextual properties from the serialized payload, including the original authenticated user.
+- The TypeScript generator handles recursive DTO references and escapes string-backed enum values.
+- Generated validation rules accept each declared union member and allow null only when declared.
 
 ### Security
 
@@ -51,30 +62,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - **Breaking:** Laravel 11 support. Version 4 requires Laravel 12 or 13.
-- **Breaking:** dead `types_generation.*` config keys removed — the `dto:typescript`/type-generation commands they configured were already removed in 4.0.0
-
-
-## [4.0.0] - 2025-06-08
-
-### Added
-
-- Attribute `OpenSoutheners\LaravelDto\Attributes\Inject` to inject container stuff
-- Attribute `OpenSoutheners\LaravelDto\Attributes\Authenticated` that uses base `Illuminate\Container\Attributes\Authenticated` to inject current authenticated user
-- Ability to register custom mappers (extending package functionality)
-- `OpenSoutheners\LaravelDto\Contracts\MapeableObject` interface to add custom mapping logic to your own objects classes
-- ObjectMapper now extracts type info from generics inside collections typed properties [#1]
-
-### Changed
-
-- Package renamed to `open-southeners/laravel-data-mapper`
-- Config file changed and renamed to `config/data-mapper.php` (publish the new one using `php artisan vendor:publish --tag="laravel-data-mapper"`)
-- Full refactor [#7]
-
-### Removed
-
-- Abstract class `OpenSoutheners\LaravelDto\DataTransferObject` (using POPO which means _Plain Old Php Objects_)
-- Attribute `OpenSoutheners\LaravelDto\Attributes\WithDefaultValue` (when using with `Illuminate\Contracts\Auth\Authenticatable` can be replaced by `OpenSoutheners\LaravelDto\Attributes\Authenticated`)
-- Artisan commands: `make:dto`, `dto:typescript`
+- The `DataTransferObject` base class and the `WithDefaultValue` attribute. Use `#[Authenticated]` for the current user or `#[Inject]` for other container bindings.
+- The `make:dto` and `dto:typescript` Artisan commands and the associated `types_generation.*` config keys.
 
 ## [3.8.0] - 2026-04-13
 

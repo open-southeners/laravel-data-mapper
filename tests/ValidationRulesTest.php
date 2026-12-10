@@ -2,6 +2,7 @@
 
 namespace OpenSoutheners\LaravelDataMapper\Tests;
 
+use DateTimeImmutable;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Enum;
 use OpenSoutheners\LaravelDataMapper\Attributes\Authenticated;
@@ -22,7 +23,6 @@ class ValidationRulesTest extends TestCase
         $this->assertSame(['numeric'], $rules['rating']);
         $this->assertSame(['boolean'], $rules['visible']);
         $this->assertSame(['string', 'numeric', 'nullable'], $rules['author']);
-        $this->assertSame(['nullable', 'integer'], $rules['reference']);
         $this->assertSame([], $rules['tags']);
         $this->assertSame([], $rules['groups']);
         $this->assertSame(['string', 'nullable'], $rules['note']);
@@ -30,6 +30,22 @@ class ValidationRulesTest extends TestCase
 
         $this->assertTrue(Validator::make(['status' => 'published'], $rules->toArray())->passes());
         $this->assertTrue(Validator::make(['status' => 'invalid'], $rules->toArray())->fails());
+    }
+
+    public function test_union_rules_accept_each_member_and_only_allow_declared_nulls(): void
+    {
+        $rules = map(ValidationRulesDto::class)->to(ValidationRules::class)->toArray();
+
+        $this->assertTrue(Validator::make(['reference' => 42], $rules)->passes());
+        $this->assertTrue(Validator::make(['reference' => 'example'], $rules)->passes());
+        $this->assertTrue(Validator::make(['reference' => null], $rules)->fails());
+        $this->assertTrue(Validator::make(['reference' => ['example']], $rules)->fails());
+        $this->assertTrue(Validator::make(['nullableReference' => null], $rules)->passes());
+        $this->assertTrue(Validator::make(['nullableReference' => 'example'], $rules)->passes());
+        $this->assertTrue(Validator::make(['nullableReference' => 42], $rules)->passes());
+        $this->assertTrue(Validator::make(['nullableReference' => ['example']], $rules)->fails());
+        $this->assertTrue(Validator::make(['date' => new DateTimeImmutable('2026-12-10')], $rules)->passes());
+        $this->assertTrue(Validator::make(['date' => ['example']], $rules)->fails());
     }
 
     public function test_generated_rules_can_be_overridden_and_removed(): void
@@ -61,8 +77,10 @@ final class ValidationRulesDto
         public bool $visible,
         public PostStatus $status,
         #[Authenticated] public User $author,
-        public int|string $reference,
         public array $tags,
         public array $groups,
+        public int|string $reference = 'default',
+        public int|string|null $nullableReference = null,
+        public DateTimeImmutable|string $date = 'default',
     ) {}
 }

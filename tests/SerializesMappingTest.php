@@ -5,6 +5,7 @@ namespace OpenSoutheners\LaravelDataMapper\Tests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use OpenSoutheners\LaravelDataMapper\Attributes\Authenticated;
 use OpenSoutheners\LaravelDataMapper\Concerns\SerializesMapping;
 use OpenSoutheners\LaravelDataMapper\Contracts\MappableObject;
 use OpenSoutheners\LaravelDataMapper\MappingValue;
@@ -22,6 +23,25 @@ use function OpenSoutheners\LaravelDataMapper\map;
 
 class SerializesMappingTest extends TestCase
 {
+    public function test_it_restores_the_original_actor_in_nested_dtos(): void
+    {
+        $author = UserFactory::new()->create();
+        $workerUser = UserFactory::new()->create();
+        $this->actingAs($author);
+
+        $dto = map(['note' => null])->to(SerializableActorData::class);
+        $payload = serialize(new SerializableActorBatchData($dto, [$dto]));
+
+        $this->actingAs($workerUser);
+
+        $restored = unserialize($payload);
+
+        $this->assertTrue($author->is($restored->entry->author));
+        $this->assertTrue($author->is($restored->entries[0]->author));
+        $this->assertNull($restored->entry->note);
+        $this->assertNull($restored->entries[0]->note);
+    }
+
     protected function makeDto(?Post $post = null, ?Collection $reviewers = null): SerializablePostData
     {
         return map([
@@ -201,6 +221,21 @@ final class SerializableValueData
     public readonly string $unused;
 
     public function __construct(public SerializableMappableValue $value) {}
+}
+
+final class SerializableActorData
+{
+    use SerializesMapping;
+
+    public function __construct(public ?string $note, #[Authenticated] public ?User $author) {}
+}
+
+final class SerializableActorBatchData
+{
+    use SerializesMapping;
+
+    /** @param list<SerializableActorData> $entries */
+    public function __construct(public SerializableActorData $entry, public array $entries) {}
 }
 
 final class SerializableMappableValue implements MappableObject

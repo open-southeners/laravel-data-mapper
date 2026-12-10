@@ -27,6 +27,25 @@ class TypeScriptTest extends TestCase
         map(TypeScriptUnitEnum::class)->to(TypeScript::class);
     }
 
+    public function test_it_quotes_and_escapes_string_backed_enum_values(): void
+    {
+        $result = (string) map(TypeScriptStringEnum::class)->to(TypeScript::class);
+
+        $this->assertStringContainsString('Plain = "published"', $result);
+        $this->assertStringContainsString('Escaped = "say \\"hello\\""', $result);
+    }
+
+    public function test_recursive_references_reuse_the_declaration_name(): void
+    {
+        $result = (string) map(TypeScriptTree::class)->to(TypeScript::class);
+
+        $this->assertSame(1, substr_count($result, 'export type TypeScriptTree'));
+        $this->assertSame(1, substr_count($result, 'export type TypeScriptBranch'));
+        $this->assertStringContainsString('parent: TypeScriptTree | null', $result);
+        $this->assertStringContainsString('branch: TypeScriptBranch | null', $result);
+        $this->assertStringContainsString('tree: TypeScriptTree | null', $result);
+    }
+
     public function test_it_translates_model_column_types_and_nullability(): void
     {
         $types = [
@@ -74,4 +93,20 @@ enum TypeScriptBackedEnum: int
 enum TypeScriptUnitEnum
 {
     case Published;
+}
+
+enum TypeScriptStringEnum: string
+{
+    case Plain = 'published';
+    case Escaped = 'say "hello"';
+}
+
+final class TypeScriptTree
+{
+    public function __construct(public ?self $parent = null, public ?TypeScriptBranch $branch = null) {}
+}
+
+final class TypeScriptBranch
+{
+    public function __construct(public ?TypeScriptTree $tree = null) {}
 }

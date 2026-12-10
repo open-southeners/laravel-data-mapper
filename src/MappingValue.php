@@ -18,6 +18,8 @@ final class MappingValue
         public readonly ?ReflectionProperty $property = null,
         public readonly ?string $path = null,
         public readonly array $providedKeys = [],
+        public readonly bool $explicitThrough = true,
+        public readonly bool $resolveContextualAttributes = true,
     ) {
         //
     }
