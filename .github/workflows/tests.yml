@@ -4,20 +4,14 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        php: [8.2, 8.3, 8.4, 8.5]
-        stability: [prefer-stable]
-        laravel: [12.*, 13.*]
-        exclude:
-          - laravel: 13.*
-            php: 8.2
+        php: [8.3, 8.4, 8.5]
 
-    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
+    name: P${{ matrix.php }} - L13.* - prefer-stable - ubuntu-latest
 
     steps:
       - name: 🏗 Checkout code
@@ -37,19 +31,10 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: dependencies-composer-laravel-${{ matrix.laravel }}-${{ matrix.php }}-${{ hashFiles('composer.json') }}
-          restore-keys: dependencies-composer-laravel-${{ matrix.laravel }}-
-
-      - name: 📦 Install Laravel 12 dependencies
-        if: matrix.laravel == '12.*'
-        run: >
-          composer update
-          --with 'laravel/framework:12.*'
-          --with 'orchestra/testbench:10.*'
-          --prefer-dist --no-interaction --no-progress --${{ matrix.stability }}
+          key: dependencies-composer-laravel-13.*-${{ matrix.php }}-${{ hashFiles('composer.json') }}
+          restore-keys: dependencies-composer-laravel-13.*-
 
       - name: 📦 Install Laravel 13 dependencies
-        if: matrix.laravel == '13.*'
         run: bash .github/ci/install-laravel-13.sh
 
       - name: 🧪 Execute tests
@@ -59,7 +44,7 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          flags: php${{ matrix.php }}-laravel${{ matrix.laravel }}
+          flags: php${{ matrix.php }}-laravel13.*
           files: ./clover.xml
           fail_ci_if_error: true
           # verbose: true
