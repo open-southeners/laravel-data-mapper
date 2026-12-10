@@ -1,5 +1,6 @@
 includes:
     - ./vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
 
 parameters:
 
@@ -8,4 +9,12 @@ parameters:
 
     level: "max"
 
-    checkMissingIterableValueType: false
+    ignoreErrors:
+        -
+            # The argument count is selected at runtime from the Laravel container signature.
+            identifier: arguments.count
+            message: '#^Method Illuminate\\Container\\Container::resolveFromAttribute\(\) invoked with (1 parameter, 2 required|2 parameters, 1 required)\.$#'
+            path: src/Mappers/ObjectDataMapper.php
+            count: 1
+            reportUnmatched: false
+

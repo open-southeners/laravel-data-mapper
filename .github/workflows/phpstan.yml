@@ -17,7 +17,6 @@ jobs:
         with:
           php-version: "8.5"
           coverage: none
-          tools: phpstan
 
       - name: 🏗 Get composer cache directory
         id: composer-cache
@@ -27,11 +26,11 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: phpstan-composer-${{ hashFiles('**/composer.lock') }}
+          key: phpstan-composer-${{ hashFiles('composer.json') }}
           restore-keys: phpstan-composer-
 
       - name: 📦 Install dependencies
-        run: composer install --no-interaction --no-suggest
+        run: bash .github/ci/install-laravel-13.sh
 
       - name: 🧪 Analyse code
-        run: phpstan analyse
+        run: vendor/bin/phpstan analyse --no-progress

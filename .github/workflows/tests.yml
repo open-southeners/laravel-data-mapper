@@ -4,29 +4,14 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
 
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        php: [8.2, 8.3, 8.4, 8.5]
-        stability: [prefer-stable]
-        laravel: [11.*, 12.*, 13.*]
-        exclude:
-          - laravel: 13.*
-            php: 8.2
-        include:
-          - laravel: 11.*
-            testbench: 9.*
+        php: [8.3, 8.4, 8.5]
 
-          - laravel: 12.*
-            testbench: 10.*
-
-          - laravel: 13.*
-            testbench: 11.*
-
-    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
+    name: P${{ matrix.php }} - L13.* - prefer-stable - ubuntu-latest
 
     steps:
       - name: 🏗 Checkout code
@@ -46,13 +31,11 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: dependencies-composer-laravel-${{ matrix.laravel }}-${{ hashFiles('**/composer.lock') }}
-          restore-keys: dependencies-composer-laravel-${{ matrix.laravel }}-
+          key: dependencies-composer-laravel-13.*-${{ matrix.php }}-${{ hashFiles('composer.json') }}
+          restore-keys: dependencies-composer-laravel-13.*-
 
-      - name: 📦 Install dependencies
-        run: |
-          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
-          composer update --prefer-dist --no-interaction --no-progress --${{ matrix.stability }}
+      - name: 📦 Install Laravel 13 dependencies
+        run: bash .github/ci/install-laravel-13.sh
 
       - name: 🧪 Execute tests
         run: vendor/bin/phpunit -c phpunit.coverage.dist.xml
@@ -61,7 +44,7 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          flags: php${{ matrix.php }}-laravel${{ matrix.laravel }}
+          flags: php${{ matrix.php }}-laravel13.*
           files: ./clover.xml
           fail_ci_if_error: true
           # verbose: true

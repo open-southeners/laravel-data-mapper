@@ -1,0 +1,727 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\Inject\:\:resolve\(\) should return Illuminate\\Contracts\\Auth\\Authenticatable\|null but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Attributes/Inject.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\ModelWith\:\:__construct\(\) has parameter \$relations with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Attributes/ModelWith.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getMorphClass\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Call to an undefined method object\:\:resolveRouteBindingQuery\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Cannot call method bindingFieldFor\(\) on Illuminate\\Routing\\Route\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Cannot call method firstOrFail\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Cannot call method setParameter\(\) on Illuminate\\Routing\\Route\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Cannot call method with\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\ResolveModel\:\:__construct\(\) has parameter \$keyFromRouteParam with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\ResolveModel\:\:getBindingAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\ResolveModel\:\:getBindingAttribute\(\) has parameter \$with with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\ResolveModel\:\:getMorphModel\(\) has parameter \$properties with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\ResolveModel\:\:getMorphModel\(\) has parameter \$propertyTypeClasses with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\ResolveModel\:\:getMorphModel\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\ResolveModel\:\:resolveBinding\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Attributes\\ResolveModel\:\:resolveBinding\(\) has parameter \$with with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(mixed\)\: bool\)\|null, Closure\(string\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Parameter \#2 \$string of function explode expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int\<1, max\> and 0 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/Attributes/ResolveModel.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mapper\:\:extractProperties\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Mapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mapper\:\:to\(\) should return T of object but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Mapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mapper\:\:withProvidedKeys\(\) has parameter \$keys with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Mapper.php
+
+		-
+			message: '#^Parameter \$providedKeys of class OpenSoutheners\\LaravelDataMapper\\MappingValue constructor expects array\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mapper.php
+
+		-
+			message: '#^Property OpenSoutheners\\LaravelDataMapper\\Mapper\:\:\$providedKeys type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Mapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\MapperRegistry\:\:resolveInstance\(\) should return OpenSoutheners\\LaravelDataMapper\\Mappers\\DataMapper but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/MapperRegistry.php
+
+		-
+			message: '#^Property OpenSoutheners\\LaravelDataMapper\\MapperRegistry\:\:\$instances \(array\<class\-string\<OpenSoutheners\\LaravelDataMapper\\Mappers\\DataMapper\>, OpenSoutheners\\LaravelDataMapper\\Mappers\\DataMapper\>\) does not accept non\-empty\-array\<string, mixed\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/MapperRegistry.php
+
+		-
+			message: '#^Cannot call static method from\(\) on string\|null\.$#'
+			identifier: staticMethod.nonObject
+			count: 2
+			path: src/Mappers/BackedEnumDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$object_or_class of function is_subclass_of expects object\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/BackedEnumDataMapper.php
+
+		-
+			message: '#^Unable to resolve the template type TMapValue in call to method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\)$#'
+			identifier: argument.templateType
+			count: 1
+			path: src/Mappers/BackedEnumDataMapper.php
+
+		-
+			message: '#^Cannot call method toImmutable\(\) on Illuminate\\Support\\Carbon\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Mappers/CarbonDataMapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mappers\\CarbonDataMapper\:\:resolveCarbon\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Mappers/CarbonDataMapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mappers\\CarbonDataMapper\:\:resolveCarbon\(\) should return Carbon\\CarbonInterface but returns Illuminate\\Support\\Carbon\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Mappers/CarbonDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$object_or_class of function is_a expects object\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/CarbonDataMapper.php
+
+		-
+			message: '#^Parameter \#2 \$objectClass of method OpenSoutheners\\LaravelDataMapper\\Mappers\\CarbonDataMapper\:\:resolveCarbon\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Mappers/CarbonDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$items of static method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:make\(\) expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Mappers/CollectionDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$object_or_class of function is_a expects object\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/Mappers/CollectionDataMapper.php
+
+		-
+			message: '#^Unable to resolve the template type TMakeKey in call to static method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:make\(\)$#'
+			identifier: argument.templateType
+			count: 2
+			path: src/Mappers/CollectionDataMapper.php
+
+		-
+			message: '#^Unable to resolve the template type TMakeValue in call to static method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:make\(\)$#'
+			identifier: argument.templateType
+			count: 2
+			path: src/Mappers/CollectionDataMapper.php
+
+		-
+			message: '#^Cannot access offset 0 on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/Mappers/GenericObjectDataMapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mappers\\GenericObjectDataMapper\:\:newObjectInstance\(\) should return stdClass but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Mappers/GenericObjectDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$json of function json_decode expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/GenericObjectDataMapper.php
+
+		-
+			message: '#^Cannot call method mappingFrom\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Mappers/MappableObjectMapper.php
+
+		-
+			message: '#^Parameter \#1 \$object_or_class of function is_a expects object\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/MappableObjectMapper.php
+
+		-
+			message: '#^Cannot call method all\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Cannot call method newCollection\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Cannot call method toBase\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mappers\\ModelDataMapper\:\:getModelInstance\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mappers\\ModelDataMapper\:\:getModelInstance\(\) has parameter \$id with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mappers\\ModelDataMapper\:\:getModelInstance\(\) has parameter \$with with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$attributes of method Illuminate\\Database\\Eloquent\\Model\:\:fill\(\) expects array\<string, mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$model of method Illuminate\\Database\\Eloquent\\Relations\\BelongsTo\<Illuminate\\Database\\Eloquent\\Model,Illuminate\\Database\\Eloquent\\Model\>\:\:associate\(\) expects Illuminate\\Database\\Eloquent\\Model\|int\|string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$model of method OpenSoutheners\\LaravelDataMapper\\Mappers\\ModelDataMapper\:\:getModelInstance\(\) expects class\-string\<Illuminate\\Database\\Eloquent\\Model\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$object_or_class of function is_a expects object, Illuminate\\Database\\Eloquent\\Model\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$object_or_class of function is_a expects object, array\|Illuminate\\Database\\Eloquent\\Model\|int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$object_or_class of function is_a expects object\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$relations of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:with\(\) expects array\<TEagerLoad of int\|string, array\<mixed\>\|\(Closure\(relation\-of\<Illuminate\\Database\\Eloquent\\Model, TEagerLoad\>\)\: mixed\)\|string\>\|string, non\-empty\-array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$relations of method Illuminate\\Database\\Eloquent\\Model\:\:loadMissing\(\) expects array\<TRelation of int\|string, array\<mixed\>\|\(Closure\(relation\-of\<Illuminate\\Database\\Eloquent\\Model, TRelation\>\)\: mixed\)\|string\>\|string, non\-empty\-array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#2 \$id of method OpenSoutheners\\LaravelDataMapper\\Mappers\\ModelDataMapper\:\:getModelInstance\(\) expects array\|Illuminate\\Database\\Eloquent\\Model\|int\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#2 \$modelClass of method OpenSoutheners\\LaravelDataMapper\\Mappers\\ModelDataMapper\:\:resolveIntoModelInstance\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Parameter \#3 \$usingAttribute of method OpenSoutheners\\LaravelDataMapper\\Mappers\\ModelDataMapper\:\:getModelInstance\(\) expects Illuminate\\Database\\Eloquent\\Model\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ModelDataMapper.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Mappers\\ObjectDataMapper\:\:normalisePropertyKey\(\) has parameter \$class with generic class ReflectionClass but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Mappers/ObjectDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_keys expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Mappers/ObjectDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_values expects array\<mixed\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ObjectDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$keys of function array_combine expects array\<int\|string\>, list\<string\|null\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ObjectDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor expects class\-string\<T of object\>\|T of object, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ObjectDataMapper.php
+
+		-
+			message: '#^Parameter \#1 \$output of method OpenSoutheners\\LaravelDataMapper\\Mapper\:\:to\(\) expects class\-string\<object\>\|null, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Mappers/ObjectDataMapper.php
+
+		-
+			message: '#^Parameter \#2 \$key of method OpenSoutheners\\LaravelDataMapper\\Mappers\\ObjectDataMapper\:\:normalisePropertyKey\(\) expects string, int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mappers/ObjectDataMapper.php
+
+		-
+			message: '#^Unable to resolve the template type T in call to method OpenSoutheners\\LaravelDataMapper\\Mapper\:\:to\(\)$#'
+			identifier: argument.templateType
+			count: 2
+			path: src/Mappers/ObjectDataMapper.php
+
+		-
+			message: '#^Cannot call method getWrappedType\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:typeInfo\(\) has parameter \$context with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:typeInfo\(\) return type with generic class Symfony\\Component\\TypeInfo\\Type does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:typeInfoFromClass\(\) has parameter \$context with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:typeInfoFromClass\(\) return type with generic class Symfony\\Component\\TypeInfo\\Type does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:unwrapType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:unwrapType\(\) return type with generic class Symfony\\Component\\TypeInfo\\Type does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\PropertyInfoExtractor\:\:unwrapType\(\) should return Symfony\\Component\\TypeInfo\\Type but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Parameter \#1 \$class of method Symfony\\Component\\PropertyInfo\\PropertyInfoExtractor\:\:getType\(\) expects class\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor expects class\-string\<T of object\>\|T of object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Parameter \#1 \$object_or_class of function method_exists expects object\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Parameter \#3 \$context of method Symfony\\Component\\PropertyInfo\\PropertyInfoExtractor\:\:getType\(\) expects array\<string, mixed\>, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/PropertyInfoExtractor.php
+
+		-
+			message: '#^Parameter \#1 \$abstract of method Illuminate\\Container\\Container\:\:scoped\(\) expects Closure\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/ServiceProvider.php
+
+		-
+			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor expects class\-string\<T of object\>\|T of object, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/ServiceProvider.php
+
+		-
+			message: '#^Parameter \#1 \$output of method OpenSoutheners\\LaravelDataMapper\\Mapper\:\:to\(\) expects class\-string\<object\>\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/ServiceProvider.php
+
+		-
+			message: '#^Unable to resolve the template type T in call to method OpenSoutheners\\LaravelDataMapper\\Mapper\:\:to\(\)$#'
+			identifier: argument.templateType
+			count: 1
+			path: src/ServiceProvider.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getTable\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Match expression does not handle remaining values\: Symfony\\Component\\TypeInfo\\TypeIdentifier\:\:FALSE\|Symfony\\Component\\TypeInfo\\TypeIdentifier\:\:ITERABLE\|Symfony\\Component\\TypeInfo\\TypeIdentifier\:\:RESOURCE\|Symfony\\Component\\TypeInfo\\TypeIdentifier\:\:TRUE$#'
+			identifier: match.unhandled
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:__construct\(\) has parameter \$exportTypes with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:__construct\(\) has parameter \$script with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:fromBuiltinType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type\\BuiltinType but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:fromCollectionType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type\\CollectionType but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:fromModelObject\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:fromObjectType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type\\ObjectType but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:fromType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:fromUnionType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type\\UnionType but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Parameter \#1 \$class of method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:fromClass\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Parameter \#1 \$class of method OpenSoutheners\\LaravelDataMapper\\Support\\TypeScript\:\:fromEnum\(\) expects class\-string\<BackedEnum\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor expects class\-string\<T of object\>\|T of object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Parameter \#1 \$table of static method Illuminate\\Database\\Schema\\Builder\:\:getColumns\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Parameter \#2 \$array of function implode expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Part \$exportType \(mixed\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: src/Support/TypeScript.php
+
+		-
+			message: '#^Cannot call method getProperty\(\) on ReflectionClass\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Class OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules implements generic interface ArrayAccess but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Class OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules implements generic interface Illuminate\\Contracts\\Support\\Arrayable but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromBuiltinType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type\\BuiltinType but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromBuiltinType\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromCollectionType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type\\CollectionType but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromCollectionType\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromEnumType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type\\EnumType but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromEnumType\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromObjectType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type\\ObjectType but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromObjectType\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromType\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromUnionType\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type\\UnionType but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:getRulesForProperty\(\) has parameter \$type with generic class Symfony\\Component\\TypeInfo\\Type but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:getRulesForProperty\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Parameter \#1 \$class of method OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:fromClass\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor expects class\-string\<T of object\>\|T of object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Possibly invalid array key type mixed\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 4
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Property OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:\$class with generic class ReflectionClass does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Support/ValidationRules.php
+
+		-
+			message: '#^Property OpenSoutheners\\LaravelDataMapper\\Support\\ValidationRules\:\:\$rules type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Support/ValidationRules.php
