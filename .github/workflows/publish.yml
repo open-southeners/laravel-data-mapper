@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: 🏗 Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -35,7 +35,7 @@ jobs:
           version: ${{ steps.release.outputs.version }}
 
       - name: 🚀 Publish to Github releases
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           body: ${{ steps.query-release-info.outputs.release-notes }}
           make_latest: ${{ steps.release.outputs.latest }}
