@@ -30,7 +30,7 @@ jobs:
           restore-keys: phpstan-composer-
 
       - name: 📦 Install dependencies
-        run: composer update --with 'orchestra/testbench:^11.0' --prefer-dist --no-interaction --no-progress
+        run: bash .github/ci/install-laravel-13.sh
 
       - name: 🧪 Analyse code
         run: vendor/bin/phpstan analyse --no-progress
